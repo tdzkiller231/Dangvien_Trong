@@ -3024,9 +3024,19 @@
                 ${renderDetailField("Trạng thái rèn luyện", record.trainingStatus ? getStatusBadge(record.trainingStatus) : "N/A")}
             `;
             
-            // Tab 2: Tiến độ 5 bước (Timeline)
+            // Tab 2: Tiến độ 5 bước (Timeline) - Chỉ hiển thị 5 bước chính
             const progressContent = document.getElementById('progressTimeline');
-            const progressSteps = record.progress || [];
+            
+            // Lọc chỉ 5 bước chính: QUAN_CHUNG, LOP_NHAN_THUC, REN_LUYEN, HOAN_THIEN, KET_NAP
+            const mainSteps = [
+                STEPS.QUAN_CHUNG,
+                STEPS.LOP_NHAN_THUC,
+                STEPS.REN_LUYEN,
+                STEPS.HOAN_THIEN,
+                STEPS.KET_NAP
+            ];
+            
+            const progressSteps = (record.progress || []).filter(p => mainSteps.includes(p.step));
             
             const timelineHTML = progressSteps.map(p => {
                 let colorClass = 'bg-gray-400';
